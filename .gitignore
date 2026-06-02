@@ -1,0 +1,9 @@
+# Local environment variables containing API keys
+.env
+
+# Large local benchmark run logs/trajectories
+jobs/
+
+# Python caching
+__pycache__/
+*.pyc
