@@ -4,7 +4,9 @@ param (
     [int]$Tasks = 1,
     [int]$Seed = 0,
     [string]$TaskId = $null,
-    [string]$EnvFile = ".env"
+    [string]$EnvFile = ".env",
+    [double]$TimeoutMultiplier = 1.0,
+    [int]$Concurrency = 4
 )
 
 # 1. Ensure .env file exists
@@ -47,6 +49,16 @@ $pierArgs = @("run", "-p", "deep-swe/tasks", "--agent", $Agent, "--model", $Mode
 
 # Add env-file
 $pierArgs += @("--env-file", $EnvFile)
+
+# Add timeout multiplier if adjusted
+if ($TimeoutMultiplier -ne 1.0) {
+    $pierArgs += @("--timeout-multiplier", $TimeoutMultiplier)
+}
+
+# Add concurrency if adjusted
+if ($Concurrency -ne 4) {
+    $pierArgs += @("--n-concurrent", $Concurrency)
+}
 
 # Set task scoping
 if ($TaskId) {
